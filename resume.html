@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuj Patel - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #6c5ce7;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            font-size: 1.2em;
+            color: #6c5ce7;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.9em;
+        }
+        
+        .contact-info span {
+            color: #636e72;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h3 {
+            font-size: 1.3em;
+            color: #2d3436;
+            border-bottom: 2px solid #6c5ce7;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .experience-item, .project-item, .cert-item, .education-item {
+            margin-bottom: 20px;
+        }
+        
+        .experience-item h4, .project-item h4, .education-item h4 {
+            color: #6c5ce7;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .company, .tech-stack, .institution {
+            color: #636e72;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .date {
+            color: #636e72;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .achievements {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .achievements li {
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .achievements li:before {
+            content: "▸";
+            color: #6c5ce7;
+            position: absolute;
+            left: 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category h4 {
+            color: #6c5ce7;
+            margin-bottom: 10px;
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tag {
+            background: #e9ecef;
+            color: #2d3436;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+        
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .cert-item {
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .cert-item h4 {
+            color: #6c5ce7;
+            margin-bottom: 5px;
+        }
+        
+        .cert-issuer {
+            color: #636e72;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        
+        @media print {
+            @page {
+                margin: 0.5in;
+                size: A4;
+            }
+            body {
+                padding: 0;
+                font-size: 11px;
+                line-height: 1.4;
+                -webkit-print-color-adjust: exact;
+            }
+            .header {
+                page-break-after: avoid;
+                margin-bottom: 20px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .section {
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            .section h3 {
+                page-break-after: avoid;
+                margin-top: 15px;
+            }
+            .experience-item, .project-item, .education-item {
+                page-break-inside: avoid;
+                margin-bottom: 15px;
+            }
+            .skills-grid {
+                page-break-inside: avoid;
+            }
+            .cert-grid {
+                page-break-inside: auto;
+            }
+            .cert-item {
+                page-break-inside: avoid;
+            }
+            /* Force page breaks before major sections if needed */
+            .section:nth-of-type(4) { /* Skills section */
+                page-break-before: auto;
+            }
+            .section:nth-of-type(6) { /* Projects section */
+                page-break-before: auto;
+            }
+        }
+        
+        /* Page break utility classes */
+        .page-break-before { page-break-before: always; }
+        .page-break-after { page-break-after: always; }
+        .no-page-break { page-break-inside: avoid; }
+        .allow-page-break { page-break-inside: auto; }
+    </style>
+</head>
+<body>
+    <script src="js/data.js"></script>
+    <script src="js/sync.js"></script>
+    <script src="js/pdf-helper.js"></script>
+    <div class="header">
+        <h1>Anuj Patel</h1>
+        <h2>Full Stack Developer & Tech Enthusiast</h2>
+        <div class="contact-info">
+            <span>📧 anujvelani6@gmail.com</span>
+            <span>📱 +91 6353432070</span>
+            <span>📍 Nadiad, Gujarat, India</span>
+            <span>💼 linkedin.com/in/anuj-patel-5456bb2aa</span>
+            <span>🔗 github.com/anujpatel002</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Professional Summary</h3>
+        <p>Passionate Full Stack Developer with expertise in modern web technologies and AI integration. Experienced in building scalable applications using MERN stack, with a strong foundation in database management, real-time communication, and user experience design. Demonstrated ability in rapid prototyping, problem-solving, and leveraging AI tools for enhanced productivity.</p>
+    </div>
+
+    <div class="section">
+        <h3>Education</h3>
+        <div class="education-item">
+            <h4>Bachelor of Computer Applications (BCA)</h4>
+            <div class="institution">Smt Chandaben Mohanbhai Patel Institute of Computer Applications (CMPICA), CHARUSAT</div>
+            <div class="date">2022 - 2025 | CGPA: 9.5/10</div>
+            <ul class="achievements">
+                <li>Specialization in Computer Science and Software Development</li>
+                <li>Relevant Coursework: Data Structures, Algorithms, Database Management, Web Development</li>
+                <li>Active participation in coding competitions and hackathons</li>
+            </ul>
+        </div>
+        <div class="education-item">
+            <h4>Higher Secondary Certificate (12th Standard)</h4>
+            <div class="institution">Gujarat State Board</div>
+            <div class="date">2022 | Percentage: 63.5%</div>
+        </div>
+        <div class="education-item">
+            <h4>Secondary School Certificate (10th Standard)</h4>
+            <div class="institution">Gujarat State Board</div>
+            <div class="date">2020 | Percentage: 68.5%</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Technical Skills</h3>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Frontend Development</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Next.js</span>
+                    <span class="skill-tag">Vue.js</span>
+                    <span class="skill-tag">Bootstrap</span>
+                    <span class="skill-tag">Tailwind CSS</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h4>Backend Development</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Express.js</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Firebase</span>
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Socket.IO</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h4>Tools & Technologies</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">GitHub</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">JWT</span>
+                    <span class="skill-tag">Razorpay</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h4>AI & Problem Solving</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">GitHub Copilot</span>
+                    <span class="skill-tag">ChatGPT/AI Assistants</span>
+                    <span class="skill-tag">Prompt Engineering</span>
+                    <span class="skill-tag">OCR Integration</span>
+                    <span class="skill-tag">Machine Learning</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Professional Experience</h3>
+        <div class="experience-item">
+            <h4>Web Designing Intern</h4>
+            <div class="company">Inkulture Corporation</div>
+            <div class="date">October 2023 - December 2023</div>
+            <ul class="achievements">
+                <li>Successfully completed comprehensive web designing program</li>
+                <li>Mastered web development concepts and applications</li>
+                <li>Demonstrated commitment to acquiring and applying development skills</li>
+                <li>Recognized for accomplishments in web development training</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Featured Projects</h3>
+        <div class="project-item">
+            <h4>ExamBuddy</h4>
+            <div class="tech-stack">Next.js, Node.js, MongoDB, AI/ML, Socket.IO</div>
+            <p>AI-powered study platform with quiz generation, note management, and real-time collaboration features.</p>
+            <ul class="achievements">
+                <li><strong>Unique Innovation:</strong> Integrated OCR technology for automatic text extraction from handwritten notes</li>
+                <li><strong>AI Integration:</strong> Custom AI quiz generation based on uploaded study materials</li>
+                <li><strong>Multilingual Support:</strong> Supports multiple languages including Gujarati for regional accessibility</li>
+                <li><strong>Real-time Collaboration:</strong> Live study rooms with Socket.IO for group learning sessions</li>
+            </ul>
+        </div>
+        
+        <div class="project-item">
+            <h4>Queue Reserver</h4>
+            <div class="tech-stack">Next.js, Express.js, MongoDB, Socket.IO, JWT</div>
+            <p>Digital queue management platform with real-time updates and geolocation-based vendor discovery.</p>
+            <ul class="achievements">
+                <li><strong>Geospatial Innovation:</strong> MongoDB 2dsphere indexing for location-based vendor discovery</li>
+                <li><strong>Real-time Updates:</strong> WebSocket integration for live queue position tracking</li>
+                <li><strong>Hybrid System:</strong> Supports both digital queue joining and walk-in customer management</li>
+                <li><strong>Performance Analytics:</strong> Built-in dashboard for vendors to track customer flow patterns</li>
+            </ul>
+        </div>
+        
+        <div class="project-item">
+            <h4>ReWear (Odoo Hackathon Winner)</h4>
+            <div class="tech-stack">Next.js, MongoDB, Razorpay, Socket.IO, Payment Gateway</div>
+            <p>Sustainable fashion marketplace built for Odoo Hackathon focusing on circular economy.</p>
+            <ul class="achievements">
+                <li><strong>Sustainability Focus:</strong> Promotes clothing reuse and reduces fashion waste</li>
+                <li><strong>Custom Payment Gateway:</strong> Built modular payment system supporting multiple providers</li>
+                <li><strong>Smart Matching:</strong> Algorithm-based clothing exchange recommendations</li>
+                <li><strong>Hackathon Recognition:</strong> Developed under time constraints showcasing rapid development skills</li>
+            </ul>
+        </div>
+        
+        <div class="project-item">
+            <h4>Drum Production Manager</h4>
+            <div class="tech-stack">Next.js, Express.js, MongoDB, JWT, Role-based Auth</div>
+            <p>MERN stack production workflow management system with advanced role-based access control.</p>
+            <ul class="achievements">
+                <li><strong>Multi-Role Architecture:</strong> Dynamic role switching (Normal User, Special User, Admin)</li>
+                <li><strong>Production Workflow:</strong> Complete order lifecycle from creation to dispatch tracking</li>
+                <li><strong>Real-time Stock Management:</strong> Automatic inventory updates based on production status</li>
+                <li><strong>Business Logic:</strong> Complex validation rules preventing over-assignment and ensuring data integrity</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Certifications</h3>
+        <div class="cert-grid">
+            <div class="cert-item">
+                <h4>MongoDB Database Certificate</h4>
+                <div class="cert-issuer">MongoDB</div>
+                <div class="skill-list">
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Database</span>
+                    <span class="skill-tag">NoSQL</span>
+                </div>
+            </div>
+            <div class="cert-item">
+                <h4>MongoDB Advanced Course</h4>
+                <div class="cert-issuer">MongoDB</div>
+                <div class="skill-list">
+                    <span class="skill-tag">Advanced MongoDB</span>
+                    <span class="skill-tag">Database Design</span>
+                </div>
+            </div>
+            <div class="cert-item">
+                <h4>Prompt Engineering Certificate</h4>
+                <div class="cert-issuer">Coursera</div>
+                <div class="skill-list">
+                    <span class="skill-tag">AI</span>
+                    <span class="skill-tag">Prompt Engineering</span>
+                    <span class="skill-tag">Machine Learning</span>
+                </div>
+            </div>
+            <div class="cert-item">
+                <h4>Web Design Certificate</h4>
+                <div class="cert-issuer">Teachnook</div>
+                <div class="skill-list">
+                    <span class="skill-tag">Web Design</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Key Strengths</h3>
+        <ul class="achievements">
+            <li>Rapid prototyping and creative problem-solving (Vibe Coding)</li>
+            <li>Efficient debugging and error resolution through pattern recognition</li>
+            <li>AI tool integration for enhanced productivity and workflow automation</li>
+            <li>Full-stack development with modern web technologies</li>
+            <li>Real-time application development with WebSocket integration</li>
+            <li>Database design and optimization</li>
+            <li>Payment gateway integration and e-commerce solutions</li>
+            <li>Role-based authentication and security implementation</li>
+        </ul>
+    </div>
+    <script>
+        // Auto-update resume content when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            updateResumeContent();
+        });
+    </script>
+</body>
+</html>
